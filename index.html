@@ -8,7 +8,7 @@
 <meta property="og:title" content="Andi Bhongade — AI safety research">
 <meta property="og:description" content="AI safety researcher working on data poisoning and training-time attacks on language models. Co-author of Phantom Transfer.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://ab-jpg.github.io">
+<meta property="og:url" content="https://andibhongade.github.io">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -56,8 +56,8 @@
     margin: 0 0 0.8rem;
   }
   h1 { font-size: 2.7rem; line-height: 1.05; margin: 0 0 1rem; font-weight: 600; letter-spacing: -0.015em; }
-  .lede { font-size: 1.24rem; color: var(--text); margin: 0 0 1.6rem; }
-  .lede-2 { font-size: 1.05rem; color: var(--muted); margin: 0; }
+  .lede { font-size: 1.24rem; color: var(--text); margin: 0 0 1.2rem; }
+  header p { font-size: 1.02rem; color: var(--muted); margin: 0 0 1rem; }
 
   h2 {
     font-family: "IBM Plex Mono", ui-monospace, monospace;
@@ -71,24 +71,25 @@
     margin: 3.2rem 0 1.4rem;
   }
 
-  .pub { margin-bottom: 1.5rem; }
-  .pub-title { font-weight: 600; font-size: 1.05rem; }
-  .pub-meta { color: var(--muted); font-size: 0.95rem; display: block; margin-top: 0.15rem; }
+  .project { margin-bottom: 1.8rem; }
+  .project h3 { font-size: 1.15rem; font-weight: 600; margin: 0 0 0.3rem; }
+  .project p { margin: 0; color: var(--muted); font-size: 1rem; }
 
-  .role { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-top: 1.6rem; }
-  .role:first-of-type { margin-top: 0; }
+  .pub { margin-bottom: 1.4rem; }
+  .pub-title { font-weight: 600; font-size: 1.02rem; }
+  .pub-meta { color: var(--muted); font-size: 0.93rem; display: block; margin-top: 0.15rem; }
+
+  .role { margin-bottom: 1rem; }
+  .role-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
   .role-title { font-weight: 600; }
   .role-org { color: var(--muted); }
-  .role-date { font-family: "IBM Plex Mono", monospace; font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
-  .role-note { color: var(--muted); font-size: 0.98rem; margin: 0.2rem 0 0; }
-
-  .edu { margin-bottom: 1.3rem; }
-  .edu strong { font-weight: 600; }
-  .edu-note { color: var(--muted); font-size: 0.98rem; margin: 0.15rem 0 0; }
+  .role-date { font-family: "IBM Plex Mono", monospace; font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
+  .role-note { color: var(--muted); font-size: 0.96rem; margin: 0.15rem 0 0; }
 
   ul.plain { list-style: none; padding: 0; margin: 0; }
   ul.plain li { margin-bottom: 0.7rem; padding-left: 1.3rem; position: relative; color: var(--muted); }
   ul.plain li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
+  ul.plain li a { color: var(--accent); }
 
   .contact { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 0.5rem; }
   .contact a {
@@ -108,7 +109,7 @@
   @media (max-width: 480px) {
     h1 { font-size: 2.1rem; }
     .wrap { padding: 3.5rem 1.3rem 4rem; }
-    .role { flex-direction: column; gap: 0.1rem; }
+    .role-line { flex-direction: column; gap: 0.1rem; }
   }
 </style>
 </head>
@@ -119,10 +120,36 @@
   <p class="eyebrow">AI Safety Research · London</p>
   <h1>Andi Bhongade</h1>
   <p class="lede">I research training-time attacks on language models and the defences that are meant to stop them.</p>
-  <p class="lede-2">At <a href="https://www.lasrlabs.org/">LASR Labs</a> I worked under Mary Phuong (Google DeepMind) on data and reward poisoning. I found that subliminal learning transfers across model families using ordinary-looking text, the first evidence of cross-architecture transfer. The team pivoted onto the result and it became <a href="https://arxiv.org/abs/2602.04899">Phantom Transfer</a>, which shows that data-level defences including full paraphrasing fail to remove a poison, and that the attack carries across model families up to GPT-4.1.</p>
+  <p>Frontier labs train on data they did not write, and an attacker who controls a sliver of that data can shape what the model does. I study how that happens and why the defences that scrub training data miss it.</p>
+  <p>Before research I cofounded a legal-AI startup and spent two years building fraud-detection pipelines for UK insurers. I came to AI safety through an MSc in AI at King's College London and the LASR Labs programme, where Mary Phuong (Google DeepMind) mentored my team.</p>
 </header>
 
-<h2>Publications &amp; writing</h2>
+<h2>Research</h2>
+
+<div class="project">
+  <h3><a href="https://arxiv.org/abs/2602.04899">Phantom Transfer</a></h3>
+  <p>Our paper shows that data-level defences fail against data poisoning. We beat every defence we tested, including full paraphrasing of the training set, and the attack carries across model families up to GPT-4.1. Dataset filtering alone cannot secure a training pipeline, so model-level audits are necessary.</p>
+</div>
+
+<div class="project">
+  <h3><a href="https://www.alignmentforum.org/posts/CRn9XtGoMtjnb5ygr/subliminal-learning-across-models">Subliminal learning across models</a></h3>
+  <p>I found that subliminal learning transfers sentiment across model families through ordinary-looking text, the first evidence of cross-architecture transfer. I ran the experiments with a Gemma teacher and Qwen, OLMo and GPT-family students. The team pivoted onto the result and it grew into Phantom Transfer.</p>
+</div>
+
+<div class="project">
+  <h3>Insider Training</h3>
+  <p>This study preceded Phantom Transfer. We planted password-triggered behaviours into models through both SFT and RL, and measured which data-level defences reduce attack success. Paraphrasing cut attack success most, by 36 per cent, and it still failed against our stronger attacks.</p>
+</div>
+
+<h2>Writing</h2>
+<p>I write about data poisoning and the basic science of training-time attacks.</p>
+<ul class="plain">
+  <li>I post essays and research notes on <a href="https://substack.com/@andibhongade">Substack</a>.</li>
+  <li>My research posts are on <a href="https://www.lesswrong.com/users/andi-bhongade">LessWrong</a> and cross-posted to the <a href="https://www.alignmentforum.org/posts/CRn9XtGoMtjnb5ygr/subliminal-learning-across-models">Alignment Forum</a>.</li>
+  <li><a href="https://www.lesswrong.com/posts/PWpmruzhdkHTkA5u4">Phantom Transfer and the basic science of data poisoning</a> is the companion post to the paper.</li>
+</ul>
+
+<h2>Publications</h2>
 
 <div class="pub">
   <span class="pub-title"><a href="https://arxiv.org/abs/2602.04899">Phantom Transfer: Data-level Defences are Insufficient Against Data Poisoning</a></span>
@@ -136,74 +163,68 @@
 
 <div class="pub">
   <span class="pub-title"><a href="https://www.alignmentforum.org/posts/CRn9XtGoMtjnb5ygr/subliminal-learning-across-models">Subliminal Learning Across Models</a></span>
-  <span class="pub-meta">LessWrong and Alignment Forum, 2025. I ran the cross-architecture experiments with a Gemma teacher and Qwen, OLMo and GPT-family students.</span>
+  <span class="pub-meta">LessWrong and Alignment Forum, 2025.</span>
 </div>
 
 <div class="pub">
   <span class="pub-title"><a href="https://www.lesswrong.com/posts/PWpmruzhdkHTkA5u4">Phantom Transfer and the Basic Science of Data Poisoning</a></span>
-  <span class="pub-meta">LessWrong, 2026. Companion post to the paper.</span>
+  <span class="pub-meta">LessWrong, 2026.</span>
 </div>
 
 <h2>Experience</h2>
 
 <div class="role">
-  <div>
-    <span class="role-title">AI Research Engineer</span>, <span class="role-org">LASR Labs</span>
+  <div class="role-line">
+    <div><span class="role-title">AI Research Engineer</span>, <span class="role-org">LASR Labs</span></div>
+    <span class="role-date">Jul 2025 – Jan 2026</span>
   </div>
-  <span class="role-date">Jul 2025 – Jan 2026</span>
+  <p class="role-note">I worked on data and reward poisoning attacks and defences in LLMs. The programme extended my project three months and granted £50K in continued funding.</p>
 </div>
-<p class="role-note">Data and reward poisoning attacks and defences in LLMs, mentored by Mary Phuong (Google DeepMind). Project extended three months with £50K in continued research funding.</p>
 
 <div class="role">
-  <div>
-    <span class="role-title">Cofounder &amp; CTO</span>, <span class="role-org">Auditris</span>
+  <div class="role-line">
+    <div><span class="role-title">Cofounder &amp; CTO</span>, <span class="role-org">Auditris</span></div>
+    <span class="role-date">Apr – Jul 2024</span>
   </div>
-  <span class="role-date">Apr – Jul 2024</span>
+  <p class="role-note">We built a finetuned-LLM product for audit risk assessment. The AIForge incubator (London Cohort 3) selected us for funding.</p>
 </div>
-<p class="role-note">B2B SaaS using finetuned LLMs to streamline risk-assessment reports for auditing firms. Selected for funding by the AIForge incubator, London Cohort 3.</p>
 
 <div class="role">
-  <div>
-    <span class="role-title">Analytics &amp; ML Consultant</span>, <span class="role-org">EXL Service</span>
+  <div class="role-line">
+    <div><span class="role-title">Analytics &amp; ML Consultant</span>, <span class="role-org">EXL Service</span></div>
+    <span class="role-date">Jul 2021 – Sep 2023</span>
   </div>
-  <span class="role-date">Jul 2021 – Sep 2023</span>
-</div>
-<p class="role-note">Built SQL, HQL and PySpark pipelines for 50+ fraud and risk reports serving UK insurance and financial clients. Promoted to Assistant Manager three months early.</p>
-
-<h2>Education</h2>
-
-<div class="edu">
-  <strong>MSc Artificial Intelligence, Distinction</strong> — King's College London, 2024
-  <p class="edu-note">Dissertation: finetuning Llama 3 for news summarisation, with a multi-GPU ablation study.</p>
+  <p class="role-note">I built fraud-detection pipelines for UK insurance and financial clients. EXL promoted me to Assistant Manager three months early.</p>
 </div>
 
-<div class="edu">
-  <strong>BTech Mechanical Engineering, Distinction (9.04/10)</strong> — Manipal Institute of Technology, 2021
+<div class="role">
+  <div class="role-line">
+    <div><span class="role-title">MSc Artificial Intelligence, Distinction</span>, <span class="role-org">King's College London</span></div>
+    <span class="role-date">2024</span>
+  </div>
+  <p class="role-note">My dissertation finetuned Llama 3 for news summarisation with a multi-GPU ablation study. Before that I took a BTech in Mechanical Engineering at Manipal Institute of Technology (Distinction, 9.04/10, 2021).</p>
 </div>
-
-<h2>Skills</h2>
-<ul class="plain">
-  <li>Python, PyTorch, TensorFlow, PySpark, SQL, HQL, R, Git</li>
-  <li>Hadoop, Hive, Power BI, Microsoft Azure (AI Associate certified)</li>
-</ul>
 
 <h2>Beyond research</h2>
 <ul class="plain">
-  <li>8th globally and 1st in Asia, University Rover Challenge 2019 (Utah)</li>
-  <li>Mars Society short story competition winner, 2020</li>
-  <li>Berlin Marathon 2025 and Brighton Marathon 2026 finisher</li>
+  <li>8th globally and 1st in Asia, University Rover Challenge 2019 (Utah).</li>
+  <li>Mars Society short story competition winner, 2020.</li>
+  <li>Berlin Marathon 2025 and Brighton Marathon 2026 finisher.</li>
 </ul>
 
 <h2>Contact</h2>
+<p>Email is the fastest way to reach me.</p>
 <div class="contact">
   <a href="mailto:anandi.bee@gmail.com">Email</a>
   <a href="https://www.linkedin.com/in/anandi-b/">LinkedIn</a>
   <a href="https://scholar.google.com/citations?user=_ntJojYAAAAJ">Google Scholar</a>
-  <a href="https://github.com/AB-jpg">GitHub</a>
+  <a href="https://substack.com/@andibhongade">Substack</a>
+  <a href="https://www.lesswrong.com/users/andi-bhongade">LessWrong</a>
+  <a href="https://github.com/andibhongade">GitHub</a>
   <a href="cv.pdf">CV (PDF)</a>
 </div>
 
-<footer>© 2026 Andi Bhongade · Built as a static page for GitHub Pages</footer>
+<footer>© 2026 Andi Bhongade</footer>
 
 </div>
 </body>
