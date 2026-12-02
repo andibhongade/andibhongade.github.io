@@ -98,7 +98,7 @@
   .chip:hover { border-color: var(--rust); }
 
   /* hero */
-  header.hero { display: grid; grid-template-columns: 1fr 13.5rem; gap: 2rem; align-items: start; margin-bottom: 2.6rem; }
+  header.hero { display: grid; grid-template-columns: 1fr 15.5rem; gap: 2rem; align-items: start; margin-bottom: 2.6rem; }
   h1 {
     font-family: "Fraunces", Georgia, serif; font-variation-settings: "SOFT" 100;
     font-size: 3.5rem; line-height: 1; margin: 0 0 1.1rem; font-weight: 600; letter-spacing: -.02em;
@@ -106,6 +106,21 @@
   h1 em { font-style: italic; color: var(--rust); font-weight: 500; }
   .lede { font-size: 1.26rem; line-height: 1.5; margin: 0 0 1.1rem; }
   .hero p.body { font-size: 1.02rem; color: var(--muted); margin: 0 0 1rem; }
+  .namerow { display: flex; align-items: center; gap: 1.1rem; margin: 0 0 1.1rem; }
+  .namerow h1 { margin: 0; }
+  .portrait { width: 5.2rem; height: 5.2rem; border-radius: 50%; object-fit: cover; border: 2px solid var(--rule); box-shadow: 0 4px 14px var(--shadow); flex: none; }
+
+  /* now strip */
+  .now { background: var(--paper); border: 1px solid var(--rule); border-left: 3px solid var(--mustard); border-radius: 10px; padding: .9rem 1.2rem; margin: 0 0 2.6rem; }
+  .now-title { font-family: "IBM Plex Mono", monospace; font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--rust); margin: 0 0 .4rem; }
+  .now ul { list-style: none; margin: 0; padding: 0; }
+  .now li { display: grid; grid-template-columns: 6.5rem 1fr; gap: .8rem; padding: .25rem 0; font-size: 1rem; }
+  .now time { font-family: "IBM Plex Mono", monospace; font-size: .78rem; color: var(--muted); padding-top: .2rem; }
+
+  /* per-paper link sets */
+  .links { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .45rem; }
+  .links a { font-family: "IBM Plex Mono", monospace; font-size: .72rem; letter-spacing: .04em; text-decoration: none; padding: .18rem .6rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--paper); }
+  .links a:hover { border-color: var(--rust); }
 
   /* dice tray */
   .tray {
@@ -138,12 +153,14 @@
   kbd { font-family: inherit; border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4px; padding: 0 .3rem; background: var(--bg); }
 
   .fact {
-    grid-column: 1 / -1; margin: 0; padding: 1rem 1.2rem; border-left: 4px solid var(--mustard);
-    background: var(--paper); border-radius: 0 10px 10px 0; min-height: 4.2rem;
-    display: flex; gap: 1rem; align-items: baseline; box-shadow: 0 8px 18px -14px var(--shadow);
+    grid-column: 1 / -1; margin: .8rem 0 0; padding: .7rem .8rem; border-top: 3px solid var(--mustard);
+    background: var(--bg); border-radius: 8px; min-height: 6.5rem; text-align: left;
+    display: flex; flex-direction: column; gap: .3rem;
   }
-  .fact-roll { font-family: "IBM Plex Mono", monospace; font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--rust); white-space: nowrap; }
-  .fact-text { margin: 0; font-size: 1.04rem; line-height: 1.5; }
+  .fact-roll { font-family: "IBM Plex Mono", monospace; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--rust); }
+  .fact-text { margin: 0; font-size: .95rem; line-height: 1.45; }
+  .fact.pop { animation: pop .35s ease-out; }
+  @keyframes pop { from { transform: translateY(-4px); opacity: .3; } to { transform: none; opacity: 1; } }
 
   /* chapters */
   h2 {
@@ -228,7 +245,7 @@
     .roll-hint { align-self: start; margin: .2rem 0 0; }
     .sheet { grid-template-columns: repeat(2, 1fr); }
     h1 { font-size: 2.6rem; }
-    .fact { flex-direction: column; gap: .3rem; }
+    .fact { min-height: 0; }
   }
   @media (max-width: 480px) {
     .wrap { padding: 2.2rem 1rem 4rem; }
@@ -256,10 +273,14 @@
 
 <header class="hero">
   <div>
-    <h1>Andi <em>Bhongade</em></h1>
-    <p class="lede">I research training-time attacks on language models and the defences that are meant to stop them.</p>
+    <div class="namerow">
+      <!-- photo slot: add photo.jpg to this folder and uncomment
+      <img class="portrait" src="photo.jpg" alt="Andi Bhongade"> -->
+      <h1>Andi <em>Bhongade</em></h1>
+    </div>
+    <p class="lede">I research training-time attacks on language models. I am a co-first author of Phantom Transfer, a NeurIPS 2026 paper that grew out of my LASR Labs project with Mary Phuong (Google DeepMind).</p>
     <p class="body">Frontier labs train on data they did not write, and an attacker who controls a sliver of that data can shape what the model does. I study how that happens and why the defences that scrub training data miss it.</p>
-    <p class="body">I came to AI safety through an MSc in AI at King's College London and the LASR Labs programme, where Mary Phuong (Google DeepMind) mentored my team. Before that I cofounded a startup finetuning LLMs for audit risk assessment and spent two years building fraud-detection pipelines for UK insurers.</p>
+    <p class="body">I came to AI safety through an MSc in AI at King's College London and the LASR Labs programme. Before that I cofounded a startup finetuning LLMs for audit risk assessment and spent two years building fraud-detection pipelines for UK insurers.</p>
   </div>
 
   <div class="tray">
@@ -281,13 +302,21 @@
       </svg>
     </button>
     <p class="roll-hint">Click the d20 or press <kbd>R</kbd>.</p>
-  </div>
-
-  <div class="fact" aria-live="polite">
-    <span class="fact-roll" id="factRoll">No roll yet</span>
-    <p class="fact-text" id="factText">Each roll of the d20 looks up one fact about me in a twenty-row table.</p>
+    <div class="fact" aria-live="polite">
+      <span class="fact-roll" id="factRoll">No roll yet</span>
+      <p class="fact-text" id="factText">Each roll of the d20 looks up one fact about me in a twenty-row table.</p>
+    </div>
   </div>
 </header>
+
+<section class="now" aria-label="Now">
+  <p class="now-title">Now · updated 2 Dec 2026</p>
+  <ul>
+    <li><time datetime="2026-12-09">9 Dec 2026</time><span>I present the <a href="https://neurips.cc/virtual/2026/poster/148827">Phantom Transfer poster</a> at NeurIPS in Sydney (Wednesday, 17:00 AEDT).</span></li>
+    <li><time datetime="2026-11">Nov 2026</time><span>I started as a Founder in Residence at Atlas Ignota.</span></li>
+    <li><time datetime="2026-11-08">Nov 2026</time><span>Our D&amp;D benchmark for recursive self-improvement took second place at the LA hub of the Swarm Alignment Hackathon (<a href="https://x.com/Andi_B_0/status/2122657733254287793">thread</a>).</span></li>
+  </ul>
+</section>
 
 <h2><span class="d6" data-n="1"></span>Character sheet <span class="ch">Chapter one</span></h2>
 
@@ -323,16 +352,25 @@
 <div class="project">
   <h3><a href="https://arxiv.org/abs/2602.04899">Phantom Transfer</a></h3>
   <p>Our paper shows that data-level defences fail against data poisoning. We beat every defence we tested, including full paraphrasing of the training set, and the attack carries across model families up to GPT-4.1. Dataset filtering alone cannot secure a training pipeline, so model-level audits are necessary.</p>
+  <div class="links"><a href="https://arxiv.org/abs/2602.04899">Paper</a><a href="phantom-transfer-poster.pdf">Poster</a><a href="https://github.com/tolgadur/phantom-transfer">Code</a><a href="https://www.lesswrong.com/posts/PWpmruzhdkHTkA5u4/phantom-transfer-and-the-basic-science-of-data-poisoning">Blog post</a><a href="https://neurips.cc/virtual/2026/poster/148827">NeurIPS page</a></div>
 </div>
 
 <div class="project">
   <h3><a href="https://www.alignmentforum.org/posts/CRn9XtGoMtjnb5ygr/subliminal-learning-across-models">Subliminal learning across models</a></h3>
   <p>I found that subliminal learning transfers sentiment across model families through ordinary-looking text, the first evidence of cross-architecture transfer. I ran the experiments with a Gemma teacher and Qwen, OLMo and GPT-family students. The team pivoted onto the result and it grew into Phantom Transfer.</p>
+  <div class="links"><a href="https://www.lesswrong.com/posts/CRn9XtGoMtjnb5ygr/subliminal-learning-across-models">LessWrong</a><a href="https://www.alignmentforum.org/posts/CRn9XtGoMtjnb5ygr/subliminal-learning-across-models">Alignment Forum</a></div>
 </div>
 
 <div class="project">
   <h3><a href="https://www.lasrlabs.org/s/2025_LASR_data_poisoning.pdf">Insider Training</a></h3>
   <p>This study preceded Phantom Transfer. We planted password-triggered behaviours into models through both SFT and RL, and measured which data-level defences reduce attack success. Paraphrasing cut attack success the most of any data-level defence and still failed to stop the stronger attacks.</p>
+  <div class="links"><a href="https://www.lasrlabs.org/s/2025_LASR_data_poisoning.pdf">Paper</a></div>
+</div>
+
+<div class="project">
+  <h3><a href="bad-genes-poster.pdf">Bad Genes</a></h3>
+  <p>At the Heron AI Security Fellowship we tested whether a backdoor passes down when each model writes the training data for the next. A clock-triggered backdoor planted once at generation 0 survived six generations with no attacker after that. With the trigger re-injected each generation, it held in 7 of 9 model chains, which covered every Llama, Qwen and Phi-4 model from 3.8B to 32B.</p>
+  <div class="links"><a href="bad-genes-poster.pdf">Poster</a></div>
 </div>
 
 <h2><span class="d6" data-n="3"></span>Writing <span class="ch">Chapter three</span></h2>
@@ -348,11 +386,12 @@
 <div class="pub">
   <span class="pub-title"><a href="https://arxiv.org/abs/2602.04899">Phantom Transfer: Data Poisoning can Survive Data-Level Defences</a></span>
   <span class="pub-meta">Draganov*, Dur*, Bhongade*, Phuong. arXiv:2602.04899, 2026. NeurIPS 2026 poster. *Equal contribution.</span>
+  <div class="links"><a href="https://arxiv.org/abs/2602.04899">arXiv</a><a href="phantom-transfer-poster.pdf">Poster</a><a href="https://github.com/tolgadur/phantom-transfer">Code</a></div>
 </div>
 
 <div class="pub">
   <span class="pub-title"><a href="https://www.lasrlabs.org/s/2025_LASR_data_poisoning.pdf">Insider Training: Data and Reward Poisoning Attacks with Data-Level Defences</a></span>
-  <span class="pub-meta">Draganov*, Bhongade*, Dur*, Phuong. LASR Labs, 2026. *Equal contribution.</span>
+  <span class="pub-meta">Draganov*, Bhongade*, Dur*, Phuong. LASR Labs, 2025. *Equal contribution.</span>
 </div>
 
 <div class="pub">
@@ -419,6 +458,7 @@
 <p>Email is the fastest way to reach me.</p>
 <div class="contact">
   <a href="mailto:anandi.bee@gmail.com">Email</a>
+  <a href="cv.pdf">CV</a>
   <a href="https://www.linkedin.com/in/anandi-b/">LinkedIn</a>
   <a href="https://scholar.google.com/citations?user=_ntJojYAAAAJ">Google Scholar</a>
   <a href="https://substack.com/@andibhongade">Substack</a>
@@ -525,6 +565,7 @@
     die.classList.toggle("fumble", n === 1);
     $("factRoll").textContent = "Rolled " + n;
     $("factText").textContent = FACTS[n];
+    var fb = document.querySelector(".fact"); fb.classList.remove("pop"); void fb.offsetWidth; fb.classList.add("pop");
     rolls.push(n); save(); render();
     if (n === 20) leaves();
     if (n === 1 && !document.body.classList.contains("dry")) {
