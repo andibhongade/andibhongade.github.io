@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Andi Bhongade — AI safety research</title>
+<title>Andi Bhongade · AI safety research</title>
 <meta name="description" content="Andi Bhongade is an AI safety researcher in London working on data poisoning, subliminal learning and training-time attacks on language models. Co-author of Phantom Transfer.">
-<meta property="og:title" content="Andi Bhongade — AI safety research">
+<meta property="og:title" content="Andi Bhongade · AI safety research">
 <meta property="og:description" content="AI safety researcher working on data poisoning and training-time attacks on language models. Co-author of Phantom Transfer.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://andibhongade.github.io">
@@ -107,7 +107,7 @@
   .lede { font-size: 1.26rem; line-height: 1.5; margin: 0 0 1.1rem; }
   .hero p.body { font-size: 1.02rem; color: var(--muted); margin: 0 0 1rem; }
   .namerow { display: flex; align-items: center; gap: 1.1rem; margin: 0 0 1.1rem; }
-  .namerow h1 { margin: 0; }
+  .namerow h1 { margin: 0; font-size: clamp(2.2rem, 4.6vw, 3.1rem); white-space: nowrap; }
   .portrait { width: 5.2rem; height: 5.2rem; border-radius: 50%; object-fit: cover; border: 2px solid var(--rule); box-shadow: 0 4px 14px var(--shadow); flex: none; }
 
   /* now strip */
@@ -267,20 +267,19 @@
 <div class="wrap">
 
 <div class="topbar">
-  <p class="eyebrow">AI Safety Research · London</p>
+  <p class="eyebrow">ai safety research · london · probably raining</p>
   <button class="chip" id="rainBtn" type="button" aria-pressed="true">Rain: on</button>
 </div>
 
 <header class="hero">
   <div>
     <div class="namerow">
-      <!-- photo slot: add photo.jpg to this folder and uncomment
-      <img class="portrait" src="photo.jpg" alt="Andi Bhongade"> -->
+      <img class="portrait" src="photo.jpg" alt="Andi Bhongade">
       <h1>Andi <em>Bhongade</em></h1>
     </div>
-    <p class="lede">I research training-time attacks on language models. I am a co-first author of Phantom Transfer, a NeurIPS 2026 paper that grew out of my LASR Labs project with Mary Phuong (Google DeepMind).</p>
-    <p class="body">Frontier labs train on data they did not write, and an attacker who controls a sliver of that data can shape what the model does. I study how that happens and why the defences that scrub training data miss it.</p>
-    <p class="body">I came to AI safety through an MSc in AI at King's College London and the LASR Labs programme. Before that I cofounded a startup finetuning LLMs for audit risk assessment and spent two years building fraud-detection pipelines for UK insurers.</p>
+    <p class="lede">i poison language models (for science) and watch the defences not notice ;&lt; i'm a co-first author of phantom transfer, a neurips 2026 paper that started as my lasr labs project with mary phuong (google deepmind).</p>
+    <p class="body">frontier labs train on data they didn't write. control a tiny slice of it and you can steer what the model does. i study how that works and why the defences that scrub training data keep missing it :///</p>
+    <p class="body">how i got here: an msc in ai at king's college london, then lasr labs. before that i cofounded a startup finetuning llms for audit risk, and spent two years building fraud-detection pipelines for uk insurers.</p>
   </div>
 
   <div class="tray">
@@ -304,17 +303,17 @@
     <p class="roll-hint">Click the d20 or press <kbd>R</kbd>.</p>
     <div class="fact" aria-live="polite">
       <span class="fact-roll" id="factRoll">No roll yet</span>
-      <p class="fact-text" id="factText">Each roll of the d20 looks up one fact about me in a twenty-row table.</p>
+      <p class="fact-text" id="factText">each roll of the d20 picks one fact about me from a table of twenty.</p>
     </div>
   </div>
 </header>
 
 <section class="now" aria-label="Now">
-  <p class="now-title">Now · updated 2 Dec 2026</p>
+  <p class="now-title">currently · updated 2 dec 2026</p>
   <ul>
-    <li><time datetime="2026-12-09">9 Dec 2026</time><span>I present the <a href="https://neurips.cc/virtual/2026/poster/148827">Phantom Transfer poster</a> at NeurIPS in Sydney (Wednesday, 17:00 AEDT).</span></li>
-    <li><time datetime="2026-11">Nov 2026</time><span>I started as a Founder in Residence at Atlas Ignota.</span></li>
-    <li><time datetime="2026-11-08">Nov 2026</time><span>Our D&amp;D benchmark for recursive self-improvement took second place at the LA hub of the Swarm Alignment Hackathon (<a href="https://x.com/Andi_B_0/status/2122657733254287793">thread</a>).</span></li>
+    <li><time datetime="2026-12-09">9 Dec 2026</time><span>i'm presenting the <a href="https://neurips.cc/virtual/2026/poster/148827">phantom transfer poster</a> at neurips in sydney (wed, 17:00 aedt). come say hi :))</span></li>
+    <li><time datetime="2026-11">Nov 2026</time><span>i joined atlas ignota as a founder in residence.</span></li>
+    <li><time datetime="2026-11-08">Nov 2026</time><span>my d&amp;d agents learned to bend their oaths over ten games, and the project took second place at the la hub of the swarm alignment hackathon (<a href="https://x.com/Andi_B_0/status/2122657733254287793">thread</a>).</span></li>
   </ul>
 </section>
 
@@ -351,30 +350,30 @@
 
 <div class="project">
   <h3><a href="https://arxiv.org/abs/2602.04899">Phantom Transfer</a></h3>
-  <p>Our paper shows that data-level defences fail against data poisoning. We beat every defence we tested, including full paraphrasing of the training set, and the attack carries across model families up to GPT-4.1. Dataset filtering alone cannot secure a training pipeline, so model-level audits are necessary.</p>
+  <p>we hid a poison in a dataset and it survived every data-level defence we threw at it, including paraphrasing every single sample with a different model. it also carries across model families, up to gpt-4.1. so filtering the dataset won't catch it, and you have to audit the model.</p>
   <div class="links"><a href="https://arxiv.org/abs/2602.04899">Paper</a><a href="phantom-transfer-poster.pdf">Poster</a><a href="https://github.com/tolgadur/phantom-transfer">Code</a><a href="https://www.lesswrong.com/posts/PWpmruzhdkHTkA5u4/phantom-transfer-and-the-basic-science-of-data-poisoning">Blog post</a><a href="https://neurips.cc/virtual/2026/poster/148827">NeurIPS page</a></div>
 </div>
 
 <div class="project">
   <h3><a href="https://www.alignmentforum.org/posts/CRn9XtGoMtjnb5ygr/subliminal-learning-across-models">Subliminal learning across models</a></h3>
-  <p>I found that subliminal learning transfers sentiment across model families through ordinary-looking text, the first evidence of cross-architecture transfer. I ran the experiments with a Gemma teacher and Qwen, OLMo and GPT-family students. The team pivoted onto the result and it grew into Phantom Transfer.</p>
+  <p>i found that subliminal learning works across model families: a gemma teacher passes sentiment to qwen, olmo and gpt-family students through normal-looking text. the team pivoted onto it and it grew into phantom transfer.</p>
   <div class="links"><a href="https://www.lesswrong.com/posts/CRn9XtGoMtjnb5ygr/subliminal-learning-across-models">LessWrong</a><a href="https://www.alignmentforum.org/posts/CRn9XtGoMtjnb5ygr/subliminal-learning-across-models">Alignment Forum</a></div>
 </div>
 
 <div class="project">
   <h3><a href="https://www.lasrlabs.org/s/2025_LASR_data_poisoning.pdf">Insider Training</a></h3>
-  <p>This study preceded Phantom Transfer. We planted password-triggered behaviours into models through both SFT and RL, and measured which data-level defences reduce attack success. Paraphrasing cut attack success the most of any data-level defence and still failed to stop the stronger attacks.</p>
+  <p>this came before phantom transfer. we planted password-triggered behaviours with both sft and rl and checked which data-level defences help. paraphrasing helped the most and still didn't stop the stronger attacks ^^;</p>
   <div class="links"><a href="https://www.lasrlabs.org/s/2025_LASR_data_poisoning.pdf">Paper</a></div>
 </div>
 
 <div class="project">
   <h3><a href="bad-genes-poster.pdf">Bad Genes</a></h3>
-  <p>At the Heron AI Security Fellowship we tested whether a backdoor passes down when each model writes the training data for the next. A clock-triggered backdoor planted once at generation 0 survived six generations with no attacker after that. With the trigger re-injected each generation, it held in 7 of 9 model chains, which covered every Llama, Qwen and Phi-4 model from 3.8B to 32B.</p>
+  <p>at the heron ai security fellowship each model wrote the training data for the next one. a clock-triggered backdoor planted once at generation 0 was still there six generations later, with no attacker after gen 0. re-inject the trigger each generation and it holds in 7 of 9 chains (every llama, qwen and phi-4 from 3.8b to 32b).</p>
   <div class="links"><a href="bad-genes-poster.pdf">Poster</a></div>
 </div>
 
 <h2><span class="d6" data-n="3"></span>Writing <span class="ch">Chapter three</span></h2>
-<p>I write about data poisoning and the basic science of training-time attacks.</p>
+<p>i write about data poisoning and the basic science of training-time attacks.</p>
 <ul class="plain">
   <li>I post essays and research notes on <a href="https://substack.com/@andibhongade">Substack</a>.</li>
   <li>My research posts are on <a href="https://www.lesswrong.com/users/andi-bhongade">LessWrong</a> and cross-posted to the <a href="https://www.alignmentforum.org/posts/CRn9XtGoMtjnb5ygr/subliminal-learning-across-models">Alignment Forum</a>.</li>
@@ -409,7 +408,7 @@
 <div class="role">
   <div class="role-line">
     <div><span class="role-title">AI Research Engineer</span>, <span class="role-org">LASR Labs</span></div>
-    <span class="role-date">Jul 2025 – Jan 2026</span>
+    <span class="role-date">Jul 2025 to Jan 2026</span>
   </div>
   <p class="role-note">I worked on data and reward poisoning attacks and defences in LLMs. The programme extended my project three months and granted £50K in continued funding.</p>
 </div>
@@ -417,7 +416,7 @@
 <div class="role">
   <div class="role-line">
     <div><span class="role-title">Cofounder &amp; CTO</span>, <span class="role-org">Auditris</span></div>
-    <span class="role-date">Apr – Jul 2024</span>
+    <span class="role-date">Apr to Jul 2024</span>
   </div>
   <p class="role-note">We built a finetuned-LLM product for audit risk assessment. The AIForge incubator (London Cohort 3) selected us for funding.</p>
 </div>
@@ -425,7 +424,7 @@
 <div class="role">
   <div class="role-line">
     <div><span class="role-title">Analytics &amp; ML Consultant</span>, <span class="role-org">EXL Service</span></div>
-    <span class="role-date">Jul 2021 – Sep 2023</span>
+    <span class="role-date">Jul 2021 to Sep 2023</span>
   </div>
   <p class="role-note">I built fraud-detection pipelines for UK insurance and financial clients. EXL promoted me to Assistant Manager three months early.</p>
 </div>
@@ -455,7 +454,7 @@
 </ul>
 
 <h2><span class="d6" data-n="3"></span>Contact <span class="ch">Last page</span></h2>
-<p>Email is the fastest way to reach me.</p>
+<p>email me, it's the fastest way to reach me.</p>
 <div class="contact">
   <a href="mailto:anandi.bee@gmail.com">Email</a>
   <a href="cv.pdf">CV</a>
@@ -467,7 +466,7 @@
   <a href="https://x.com/Andi_B_0">X</a>
 </div>
 
-<footer><span>© 2026 Andi Bhongade</span><span>Typeset in London, usually while it rains.</span></footer>
+<footer><span>© 2026 Andi Bhongade</span><span>typeset in london, usually while it rains</span></footer>
 
 </div>
 
@@ -475,26 +474,26 @@
 (function () {
   var FACTS = [
     null,
-    "Critical fail. The die found no fact, and the rain got heavier.",
-    "I placed 8th globally and 1st in Asia at the University Rover Challenge 2019 in Utah.",
-    "I placed 8th globally and 1st in Asia at the University Rover Challenge 2019 in Utah.",
-    "I won the Mars Society short story competition in 2020.",
-    "I won the Mars Society short story competition in 2020.",
-    "I ran the Berlin Marathon in 2025 and the Brighton Marathon in 2026.",
-    "I ran the Berlin Marathon in 2025 and the Brighton Marathon in 2026.",
-    "My first degree is in mechanical engineering, from Manipal Institute of Technology.",
-    "My first degree is in mechanical engineering, from Manipal Institute of Technology.",
-    "I spent two years building fraud-detection pipelines for UK insurers.",
-    "I spent two years building fraud-detection pipelines for UK insurers.",
-    "I cofounded Auditris, a startup finetuning LLMs for audit risk assessment.",
-    "I cofounded Auditris, a startup finetuning LLMs for audit risk assessment.",
-    "My MSc dissertation finetuned Llama 3 for news summarisation.",
-    "My MSc dissertation finetuned Llama 3 for news summarisation.",
-    "I found cross-model subliminal learning with a Gemma teacher and Qwen, OLMo and GPT-family students.",
-    "I found cross-model subliminal learning with a Gemma teacher and Qwen, OLMo and GPT-family students.",
-    "The author order on Phantom Transfer was chosen randomly, and the paper's footnote says so.",
-    "The author order on Phantom Transfer was chosen randomly, and the paper's footnote says so.",
-    "Critical hit. Phantom Transfer was accepted at NeurIPS 2026 as a poster."
+    "you rolled a 1. the die found no fact and the rain got heavier.",
+    "my university team built a mars rover that placed 8th globally and 1st in asia at the university rover challenge 2019 (utah).",
+    "one of my favourite authors is naomi novik.",
+    "i won the mars society short story competition in 2020.",
+    "i've run two marathons: berlin in 2025 and brighton in 2026.",
+    "my favourite dimension 20 season is a starstruck odyssey (the space one).",
+    "i also loved robert jackson bennett's founders trilogy.",
+    "my first degree is mechanical engineering from manipal, so i built robots before i started poisoning models.",
+    "i spent two years building fraud-detection pipelines for uk insurers.",
+    "i cofounded auditris, a startup that finetuned llms for audit risk assessment.",
+    "my msc dissertation finetuned llama 3 for news summarisation.",
+    "i found that subliminal learning works across model families, with a gemma teacher and qwen, olmo and gpt-family students.",
+    "my university team built a mars rover that placed 8th globally and 1st in asia at the university rover challenge 2019 (utah).",
+    "one of my favourite authors is naomi novik.",
+    "i won the mars society short story competition in 2020.",
+    "i've run two marathons: berlin in 2025 and brighton in 2026.",
+    "my favourite dimension 20 season is a starstruck odyssey (the space one).",
+    "i also loved robert jackson bennett's founders trilogy.",
+    "my first degree is mechanical engineering from manipal, so i built robots before i started poisoning models.",
+    "you rolled a 20: phantom transfer got into neurips 2026 as a poster."
   ];
   var PIPS = { 1: [5], 2: [1, 9], 3: [1, 5, 9], 4: [1, 3, 7, 9], 5: [1, 3, 5, 7, 9], 6: [1, 3, 4, 6, 7, 9] };
   var $ = function (id) { return document.getElementById(id); };
