@@ -303,16 +303,15 @@
     <p class="roll-hint">Click the d20 or press <kbd>R</kbd>.</p>
     <div class="fact" aria-live="polite">
       <span class="fact-roll" id="factRoll">No roll yet</span>
-      <p class="fact-text" id="factText">each roll of the d20 picks one fact about me from a table of twenty.</p>
+      <p class="fact-text" id="factText">each roll of the d20 shows a fact about me, and none repeats until you have seen them all.</p>
     </div>
   </div>
 </header>
 
 <section class="now" aria-label="Now">
-  <p class="now-title">currently · updated 2 dec 2026</p>
+  <p class="now-title">currently · updated 17 dec 2026</p>
   <ul>
-    <li><time datetime="2026-12-09">9 Dec 2026</time><span>i'm presenting the <a href="https://neurips.cc/virtual/2026/poster/148827">phantom transfer poster</a> at neurips in sydney (wed, 17:00 aedt). come say hi :))</span></li>
-    <li><time datetime="2026-11">Nov 2026</time><span>i joined atlas ignota as a founder in residence.</span></li>
+    <li><time datetime="2026-12-09">9 Dec 2026</time><span>i presented the <a href="https://neurips.cc/virtual/2026/poster/148827">phantom transfer poster</a> at neurips in sydney.</span></li>
     <li><time datetime="2026-11-08">Nov 2026</time><span>my d&amp;d agents learned to bend their oaths over ten games, and the project took second place at the la hub of the swarm alignment hackathon (<a href="https://x.com/Andi_B_0/status/2122657733254287793">thread</a>).</span></li>
   </ul>
 </section>
@@ -322,12 +321,8 @@
 <div class="sheet">
   <div class="stat"><span class="stat-num">1</span><span class="stat-key">NeurIPS poster</span><span class="stat-note">Phantom Transfer, NeurIPS 2026 main track</span></div>
   <div class="stat"><span class="stat-num">4</span><span class="stat-key">Publications</span><span class="stat-note">Two papers and two research posts</span></div>
-  <div class="stat"><span class="stat-num">4</span><span class="stat-key">Model families</span><span class="stat-note">Gemma teacher with Qwen, OLMo and GPT students</span></div>
-  <div class="stat"><span class="stat-num">7</span><span class="stat-key">Months at LASR</span><span class="stat-note">Jul 2025 to Jan 2026</span></div>
-  <div class="stat"><span class="stat-num">£50K</span><span class="stat-key">Extension funding</span><span class="stat-note">Granted by LASR Labs to continue the project</span></div>
   <div class="stat"><span class="stat-num">8th</span><span class="stat-key">Rover ranking</span><span class="stat-note">Globally, and 1st in Asia, URC 2019</span></div>
   <div class="stat"><span class="stat-num">84.4</span><span class="stat-key">Kilometres raced</span><span class="stat-note">Berlin 2025 and Brighton 2026 marathons</span></div>
-  <div class="stat"><span class="stat-num">9.09</span><span class="stat-key">BTech CGPA</span><span class="stat-note">Out of 10, mechanical engineering</span></div>
 </div>
 
 <div class="log">
@@ -356,14 +351,14 @@
 
 <div class="project">
   <h3><a href="https://www.alignmentforum.org/posts/CRn9XtGoMtjnb5ygr/subliminal-learning-across-models">Subliminal learning across models</a></h3>
-  <p>i found that subliminal learning works across model families: a gemma teacher passes sentiment to qwen, olmo and gpt-family students through normal-looking text. the team pivoted onto it and it grew into phantom transfer.</p>
+  <p>i found that subliminal learning works across model families: a gemma teacher passes sentiment to qwen and olmo students through normal-looking text. the team pivoted onto it and it grew into phantom transfer.</p>
   <div class="links"><a href="https://www.lesswrong.com/posts/CRn9XtGoMtjnb5ygr/subliminal-learning-across-models">LessWrong</a><a href="https://www.alignmentforum.org/posts/CRn9XtGoMtjnb5ygr/subliminal-learning-across-models">Alignment Forum</a></div>
 </div>
 
 <div class="project">
-  <h3><a href="https://www.lasrlabs.org/s/2025_LASR_data_poisoning.pdf">Insider Training</a></h3>
-  <p>this came before phantom transfer. we planted password-triggered behaviours with both sft and rl and checked which data-level defences help. paraphrasing helped the most and still didn't stop the stronger attacks ^^;</p>
-  <div class="links"><a href="https://www.lasrlabs.org/s/2025_LASR_data_poisoning.pdf">Paper</a></div>
+  <h3><a href="insider-training.pdf">Insider Training</a></h3>
+  <p>this came before phantom transfer. we made models love turkeys or the uk in two ways: poisoned sft data, and a grader that hands out poisoned rewards in rl. word-frequency filters, semantic filters and an llm judge caught some of the poison, and none of them reliably stopped the attacks ^^;</p>
+  <div class="links"><a href="insider-training.pdf">Paper</a></div>
 </div>
 
 <div class="project">
@@ -376,7 +371,7 @@
 <p>i write about data poisoning and the basic science of training-time attacks.</p>
 <ul class="plain">
   <li>I post essays and research notes on <a href="https://substack.com/@andibhongade">Substack</a>.</li>
-  <li>My research posts are on <a href="https://www.lesswrong.com/users/andi-bhongade">LessWrong</a> and cross-posted to the <a href="https://www.alignmentforum.org/posts/CRn9XtGoMtjnb5ygr/subliminal-learning-across-models">Alignment Forum</a>.</li>
+  <li>My research posts are on <a href="https://www.lesswrong.com/users/andi-bhongade">LessWrong</a>, and one is also on the <a href="https://www.alignmentforum.org/posts/CRn9XtGoMtjnb5ygr/subliminal-learning-across-models">Alignment Forum</a>.</li>
   <li><a href="https://www.lesswrong.com/posts/PWpmruzhdkHTkA5u4">Phantom Transfer and the basic science of data poisoning</a> is the companion post to the paper.</li>
 </ul>
 
@@ -389,7 +384,7 @@
 </div>
 
 <div class="pub">
-  <span class="pub-title"><a href="https://www.lasrlabs.org/s/2025_LASR_data_poisoning.pdf">Insider Training: Data and Reward Poisoning Attacks with Data-Level Defences</a></span>
+  <span class="pub-title"><a href="insider-training.pdf">Insider Training: Data and Reward Poisoning Attacks with Data-Level Defences</a></span>
   <span class="pub-meta">Draganov*, Bhongade*, Dur*, Phuong. LASR Labs, 2025. *Equal contribution.</span>
 </div>
 
@@ -410,7 +405,7 @@
     <div><span class="role-title">AI Research Engineer</span>, <span class="role-org">LASR Labs</span></div>
     <span class="role-date">Jul 2025 to Jan 2026</span>
   </div>
-  <p class="role-note">I worked on data and reward poisoning attacks and defences in LLMs. The programme extended my project three months and granted £50K in continued funding.</p>
+  <p class="role-note">I worked on data and reward poisoning attacks and defences in LLMs. The programme extended my project by four months and granted £50K in continued funding.</p>
 </div>
 
 <div class="role">
@@ -424,7 +419,7 @@
 <div class="role">
   <div class="role-line">
     <div><span class="role-title">Analytics &amp; ML Consultant</span>, <span class="role-org">EXL Service</span></div>
-    <span class="role-date">Jul 2021 to Sep 2023</span>
+    <span class="role-date">Jul 2021 to Jun 2023</span>
   </div>
   <p class="role-note">I built fraud-detection pipelines for UK insurance and financial clients. EXL promoted me to Assistant Manager three months early.</p>
 </div>
@@ -485,7 +480,7 @@
     "i spent two years building fraud-detection pipelines for uk insurers.",
     "i cofounded auditris, a startup that finetuned llms for audit risk assessment.",
     "my msc dissertation finetuned llama 3 for news summarisation.",
-    "i found that subliminal learning works across model families, with a gemma teacher and qwen, olmo and gpt-family students.",
+    "i found that subliminal learning works across model families: a gemma teacher can pass sentiment to qwen and olmo students.",
     "my university team built a mars rover that placed 8th globally and 1st in asia at the university rover challenge 2019 (utah).",
     "one of my favourite authors is naomi novik.",
     "i won the mars society short story competition in 2020.",
@@ -557,13 +552,23 @@
       setTimeout(function (n) { n.remove(); }, 4600, l);
     }
   }
+  // each fact shows once before any repeats (shuffle bag)
+  var POOL = FACTS.slice(2, 20).filter(function (f, i, a) { return a.indexOf(f) === i; }), bag = [], lastFact = null;
+  function nextFact() {
+    if (!bag.length) {
+      bag = POOL.slice();
+      for (var i = bag.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = bag[i]; bag[i] = bag[j]; bag[j] = x; }
+      if (bag[bag.length - 1] === lastFact && bag.length > 1) { var y = bag[0]; bag[0] = bag[bag.length - 1]; bag[bag.length - 1] = y; }
+    }
+    lastFact = bag.pop(); return lastFact;
+  }
   function settle(n) {
     num.textContent = n;
     die.classList.remove("rolling");
     die.classList.toggle("crit", n === 20);
     die.classList.toggle("fumble", n === 1);
     $("factRoll").textContent = "Rolled " + n;
-    $("factText").textContent = FACTS[n];
+    $("factText").textContent = (n === 1 || n === 20) ? FACTS[n] : nextFact();
     var fb = document.querySelector(".fact"); fb.classList.remove("pop"); void fb.offsetWidth; fb.classList.add("pop");
     rolls.push(n); save(); render();
     if (n === 20) leaves();
